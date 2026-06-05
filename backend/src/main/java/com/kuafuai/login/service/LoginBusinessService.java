@@ -138,7 +138,9 @@ public class LoginBusinessService {
         }
         String relevanceId = value.getRelevanceId();
 
-        boolean bypassRls = !isUserType();
+        // End-user logins are always row-level-security scoped. The RLS bypass is reserved for the management
+        // console, which authenticates separately against the system user table and is issued its own token.
+        boolean bypassRls = false;
         return new LoginUser(appId, relevanceId, relevanceTable, bypassRls);
     }
 
